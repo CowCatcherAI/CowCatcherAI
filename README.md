@@ -1,267 +1,133 @@
 # 🐄 CowCatcher AI
-### Automatic Heat and Calving Detection for Dairy Farms
+### Automatic heat and calving detection for dairy farms — free, open source, runs on your own computer
 
 <p align="left">
   <a href="https://jacobsfarm.github.io/website/"><img src="https://img.shields.io/badge/Website-cowcatcherai.com-blue?logo=googlechrome&logoColor=white" alt="Website"></a>
-  <a href="https://huggingface.co/spaces/CowcatcherAI/CowCatcherAI"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Spaces-yellow" alt="Hugging Face"></a>
+  <a href="https://huggingface.co/spaces/CowcatcherAI/CowCatcherAI"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Try%20it-yellow" alt="Hugging Face"></a>
   <a href="https://t.me/+SphG4deaWVNkYTQ8"><img src="https://img.shields.io/badge/Telegram-Join%20Chat-2CA5E0?logo=telegram&logoColor=white" alt="Telegram"></a>
-  <a href="https://github.com/eschouten/ai-detector"><img src="https://img.shields.io/badge/GitHub-AI--Detector-181717?logo=github&logoColor=white" alt="AI-Detector Repo"></a>
-  <a href="https://github.com/JacobsFarm/image_extractor"><img src="https://img.shields.io/badge/GitHub-image__extractor-181717?logo=github&logoColor=white" alt="image_extractor Repo"></a>
+  <a href="https://github.com/ESchouten/ai-detector"><img src="https://img.shields.io/badge/GitHub-AI--Detector-181717?logo=github&logoColor=white" alt="AI Detector"></a>
 </p>
 
-### 
-Check out the website for all the information: [cowcatcherai.com](https://jacobsfarm.github.io/website/)
-**The website is available in multiple languages such as Deutsch, Français, Nederlands, and Español.**
-
-CowCatcher AI watches your barn cameras 24/7 and sends you a photo alert the moment a cow shows mounting behavior — the primary sign of estrus (heat). No more missed heats. No more checking cameras manually.
-
-> [!NOTE]
-> **Latest Release:** Our latest model is `cowcatcherV17.2`.
-
-> **Powered by [AI Detector](https://github.com/eschouten/ai-detector)** — all video processing happens locally on your farm. No footage is ever sent to the cloud.
+CowCatcher AI watches your barn cameras 24/7 and sends a photo and video to your phone the moment a cow **mounts** another cow (the main sign of heat). **CalvingCatcher** does the same for **calving** (water bag, legs, head, calf). All video is processed on your own computer; nothing goes to the cloud.
 
 ![CowCatcher Overview](https://github.com/user-attachments/assets/cee1e5f5-f9ae-4241-b8ad-8a9313b4a70c)
 
-<img width="2560" height="1920" alt="5773765776748777253_blurred" src="https://github.com/user-attachments/assets/d19feff5-20b0-466c-b1fb-524782d86e3a" />
-
-
----
-
-## ✨ Key Features
-
-- **Instant Telegram alerts** — get a photo on your phone the moment it happens
-- **24/7 monitoring** — works day and night (with a night-vision camera)
-- **Completely private** — all processing runs on your own computer, nothing goes to the cloud
-- **Free & open-source** — you only pay for your own hardware
+> **Latest model:** `cowcatcherV17.2` · **Software:** [AI Detector](https://github.com/ESchouten/ai-detector) (this repository holds the models' configs, scripts and docs)
 
 ---
 
-## 🎯 Try It Without Installing
+## 👉 Where do I start?
 
-Curious to see the AI in action? Test the model directly in your browser — no installation needed:
+**All the information is on the website: [jacobsfarm.github.io/website](https://jacobsfarm.github.io/website/).** It is available in 10 languages. Follow the steps in order:
 
-👉 **[Try CowCatcher AI on HuggingFace](https://huggingface.co/spaces/CowcatcherAI/CowCatcherAI)**
+| # | I want to… | Go to |
+| :-: | :-- | :-- |
+| 0 | Try it first, without installing | [Hugging Face demo](https://huggingface.co/spaces/CowcatcherAI/CowCatcherAI) |
+| 1 | Choose a computer and cameras | [Hardware guide](https://jacobsfarm.github.io/website/installation/hardware/) |
+| 2 | Download and install the app | [Windows](https://jacobsfarm.github.io/website/installation/download/Windows/) · [macOS](https://jacobsfarm.github.io/website/installation/download/macOS/) · [Linux / Docker / Jetson](https://jacobsfarm.github.io/website/installation/download/docker/) |
+| 3 | Learn the app (recordings, cameras, alerts) | [Using the app](https://jacobsfarm.github.io/website/installation/options/) |
+| 4 | Watch a video guide | [Tutorials](https://jacobsfarm.github.io/website/tutorials/) |
+| 5 | Fine-tune settings (advanced) | [Configuration reference](https://jacobsfarm.github.io/website/installation/configuration/) |
+| 6 | Get help or share ideas | [Telegram](https://t.me/+SphG4deaWVNkYTQ8) · [Facebook](https://www.facebook.com/groups/1765616710830233) · [cowcatcherai@gmail.com](mailto:cowcatcherai@gmail.com) |
 
----
-
-## 📹 Camera Setup Tips
-
-The AI is only as good as the video it sees. For best results:
-
-- **Height:** Mount cameras **4–5 meters high** for a clear overhead view
-- **Angle:** Aim slightly downward (~45°). Avoid flat side-on views where cows hide behind each other
-- **Night vision:** Make sure the area is lit at night, or use a camera with IR night vision
-- **Resolution:** 1080p recommended. Avoid pointing cameras directly at bright windows or sunlight
-- **Connection:** Wired (LAN) cameras are more reliable than Wi-Fi for video streaming
+**More about the project:** [CowCatcher (heat)](https://jacobsfarm.github.io/website/projects/cowcatcher/) · [CalvingCatcher (calving)](https://jacobsfarm.github.io/website/projects/calvingcatcher/) · [AI Detector app](https://jacobsfarm.github.io/website/projects/ai-detector/) · [About us](https://jacobsfarm.github.io/website/about-us/) · [Research](https://jacobsfarm.github.io/website/research/) · [Collaborate / become a dealer](https://jacobsfarm.github.io/website/collaborate/)
 
 ---
 
-## 🛠️ What You Need
+## ⚡ The short version
 
-### Hardware
+1. **Cameras:** any IP camera with **RTSP**, mounted 4–5 m high, angled ~45° down, with light or IR at night, wired (not Wi-Fi). Enable RTSP in the camera app (Reolink: *Network → Advanced → Server Settings*).
+2. **Computer:** Mac mini (Apple Silicon, recommended), a PC with an NVIDIA GPU, or any Windows 10/11 PC (a refurbished office PC is enough for 1–2 cameras).
+3. **Install [AI Detector](https://github.com/ESchouten/ai-detector/releases)** and open it. Setup continues in your browser in three steps: **cameras → detection → start**.
+4. **Pick a preset:** *Cow Catcher* (heat) or *Calving Catcher* (calving). The model downloads itself (about 2 GB, first start only) and stays up to date.
+5. **Connect Telegram** (Settings → Alerts): create a bot with @BotFather, paste the token, scan the QR code. Optionally add a phone alarm (ntfy) and an AI check (Gemini) against false alarms.
 
-| Component | Requirement |
-| :-------- | :---------- |
-| **Computer** | Any Windows PC. An NVIDIA GPU or any modern AMD/Intel GPU is recommended. No GPU → use the [Docker version](#-docker-advanced--older-gpus-or-linuxnas) below. |
-| **Camera** | Any IP camera with **RTSP support**. Wired connection recommended. |
-| **Internet** | Only needed to send Telegram notifications. |
-
-### Software
-
-- **Telegram** app on your phone (free)
-- **AI Detector** — the engine that runs CowCatcher (instructions below)
+Done — alerts arrive on your phone with photo and video. Confirm or reject each one with 👍 / 👎.
 
 ---
 
-## 🚀 Setup Guide (Windows)
+## 🗂️ What is in this repository
 
-Follow these steps to get up and running in about 10 minutes.
-
----
-
-### Step 1 — Set Up Telegram Notifications
-
-You need a Telegram "bot" to send alerts to your phone.
-
-1. Install Telegram on your phone and open it.
-2. Search for **@BotFather** and start a chat.
-3. Send the message `/newbot` and follow the prompts to name your bot (e.g. `MyFarmAlertBot`).
-4. **Save the API token** it gives you — it looks like `123456:ABC-DEF1234...`
-5. Search for **@userinfobot**, send `/start`, and **save your numeric ID** (e.g. `123456789`).
-
----
-
-### Step 2 — Download the AI Engine
-
-👉 **[Download from AI Detector Releases](https://github.com/ESchouten/ai-detector/releases)**
-
-Pick the right file for your hardware:
-
-| File | GPU | Use when... |
-| :--- | :-- | :---------- |
-| `aidetector-winml-onnx-<version>.exe` | Any modern GPU (AMD, Intel, NVIDIA) | You're not sure, or you don't have an NVIDIA card |
-| `aidetector-nvidia-cuda130-<version>.exe` | NVIDIA RTX 3000 series or newer | You have a recent NVIDIA GPU |
-| `aidetector-nvidia-cuda126-<version>.exe` | NVIDIA RTX 2000 series or older | You have an older NVIDIA GPU |
-| `aidetector-osx-onnx-<version>` | macOS | You're on a Mac |
-
-> **Not sure which to pick?** Start with `winml-onnx` — it works on any modern Windows PC.
-
-📺 [Watch the installation video calvingcatchet model](https://www.youtube.com/watch?v=UtLdXChVMCE).
-
-📺 [Watch the installation video cowcatcher (The steps are the same; just use the latest 0.6.0 model instead](https://youtu.be/Pf44ZvQtSYU).
-
----
-
-### Step 3 — Create Your Configuration File
-
-1. Create a new folder on your computer, e.g. `C:\CowCatcher`
-2. Move the downloaded file into that folder
-3. In that same folder, create a new text file called [config.json](cci:7://file:///Users/erik/Projects/ESchouten/ai-detector/detector/config.json:0:0-0:0)
-4. Paste in the following template and fill in your values:
-
-```json
-{
-  "detectors": [
-    {
-      "detection": {
-        "source": [
-          "rtsp://admin:<YOUR_CAMERA_PASSWORD>@<YOUR_CAMERA_IP>:554/h264Preview_01_sub"
-        ]
-      },
-      "yolo": {
-        "model": "https://github.com/CowCatcherAI/CowCatcherAI/releases/download/model-V16/cowcatcherV15.2.onnx",
-        "confidence": 0.85,
-        "frames_min": 4,
-        "timeout": 6,
-        "time_max": 50
-      },
-      "exporters": {
-        "telegram": {
-          "token": "<YOUR_BOT_TOKEN>",
-          "chat": "<YOUR_CHAT_ID>",
-          "alert_every": 5,
-          "confidence": 0.87
-        },
-        "disk": {
-          "directory": "mounts"
-        }
-      }
-    }
-  ]
-}
+```
+CowCatcherAI/
+├── README.md              ← you are here
+├── AGENTS.md              ← briefing for AI assistants / chatbots (also useful as a project summary)
+├── config.json            ← complete template with EVERY option of the detector
+├── presets/               ← ready-made example configs (heat, calving, Home Assistant, …)
+│   └── README.md          ← what each example does
+├── docs/
+│   ├── config-reference.md   ← every config.json option explained
+│   ├── docker.md             ← Linux, Docker and Jetson install
+│   ├── health-heartbeat.md   ← get warned when the computer stops
+│   └── mac-mini-24-7.md      ← keep a Mac mini awake and auto-restarting
+├── training/              ← train your own model (optional)
+│   ├── train.py
+│   ├── dataset.example.yaml
+│   └── README.md
+└── LICENSE
 ```
 
-**Replace these placeholders:**
-- `<YOUR_CAMERA_IP>` — the IP address of your camera (e.g. `192.168.1.50`)
-- `<YOUR_CAMERA_PASSWORD>` — your camera's password
-- `<YOUR_BOT_TOKEN>` — the token from Step 1
-- `<YOUR_CHAT_ID>` — your numeric ID from Step 1
-
-> Don't know your camera's RTSP URL? Check the [Camera RTSP Reference](#-camera-rtsp-url-reference) below.
-
----
-
-### Step 4 — Run
-
-Double-click the `.exe` file. A terminal window opens showing detection logs. If text is scrolling and there are no red errors, everything is working!
-
-> **Tip:** Keep the terminal window open while the detector is running. If it closes immediately, there is an error in your [config.json](cci:7://file:///Users/erik/Projects/ESchouten/ai-detector/detector/config.json:0:0-0:0) — check for missing quotes `"` or commas `,`.
+| I need… | File |
+| :-- | :-- |
+| A config with every possible setting | [config.json](config.json) → explained in [docs/config-reference.md](docs/config-reference.md) |
+| An example for my situation | [presets/](presets/README.md) |
+| Docker / Linux / Jetson | [docs/docker.md](docs/docker.md) |
+| To be warned when the system goes down | [docs/health-heartbeat.md](docs/health-heartbeat.md) |
+| To train or improve a model | [training/](training/README.md) |
 
 ---
 
-## 📷 Camera RTSP URL Reference
+## ⚙️ Settings
 
-Replace `[IP]` with your camera's IP address and `[PASS]` with its password. Default username is `admin` and port is `554`.
+Most people never edit a file: use **Settings** in the app. Presets set everything and keep the model up to date.
 
-| Brand | Stream | RTSP URL |
-| :---- | :----- | :------- |
-| **Reolink** | Main | `rtsp://admin:[PASS]@[IP]:554/h264Preview_01_main` |
-| | Sub | `rtsp://admin:[PASS]@[IP]:554/h264Preview_01_sub` |
-| **Dahua / Amcrest** | Main | `rtsp://admin:[PASS]@[IP]:554/cam/realmonitor?channel=1&subtype=0` |
-| | Sub | `rtsp://admin:[PASS]@[IP]:554/cam/realmonitor?channel=1&subtype=1` |
-| **Hikvision / Annke** | Main | `rtsp://admin:[PASS]@[IP]:554/Streaming/Channels/1` |
-| | Sub | `rtsp://admin:[PASS]@[IP]:554/Streaming/Channels/101` |
-| **Axis** | H.264 | `rtsp://admin:[PASS]@[IP]:554/axis-media/media.amp?videocodec=h264` |
-| **TP-Link Tapo** | Main | `rtsp://admin:[PASS]@[IP]:554/stream1` |
-| | Sub | `rtsp://admin:[PASS]@[IP]:554/stream2` |
-| **Foscam** | Main | `rtsp://admin:[PASS]@[IP]:554/videoMain` |
-| | Sub | `rtsp://admin:[PASS]@[IP]:554/videoSub` |
-| **Uniview** | Main | `rtsp://admin:[PASS]@[IP]:554/unicast/c1/s0/live` |
-| | Sub | `rtsp://admin:[PASS]@[IP]:554/unicast/c1/s2/live` |
-| **D-Link** | Main | `rtsp://admin:[PASS]@[IP]:554/live1.sdp` |
-| **Wyze** | Main | `rtsp://admin:[PASS]@[IP]:554/live` |
-| **Ctronic** | Main | `rtsp://admin:[PASS]@[IP]:554/11` |
-| **Ubiquiti UniFi** | Main | `rtsps://[IP]:[RTSPS_PORT]/[RTSP_ALIAS]?enableSrtp` |
+For special cases use **Settings → Advanced** (this is your `config.json`) or edit the file directly.
 
-> **Not listed?** Search `"[your camera brand] RTSP URL"`, or test your stream in **VLC** → *Media → Open Network Stream*.
->
-> **NVR users:** The IP and password are usually the same for all cameras. Only the path changes (e.g. `h264Preview_01_main`, `h264Preview_02_main`).
+### Where are my settings?
 
----
+| System | Data folder (contains `config.json`, models, recordings) |
+| :-- | :-- |
+| macOS | `~/Library/Application Support/AI Detector` |
+| Linux | `~/.local/share/ai-detector` |
+| Docker | the `example` folder next to the Compose file |
+| Windows | see [Windows guide](https://jacobsfarm.github.io/website/installation/download/Windows/) / Settings → Advanced in the app |
 
-## ⚙️ Fine-Tuning
+Make a backup first with **Settings → Back up** (it contains camera passwords and tokens: keep it safe).
 
-### Adjusting Sensitivity
+### Most used options
 
-Tweak the [confidence](cci:1://file:///Users/erik/Projects/ESchouten/ai-detector/detector/src/aidetector/utils/config.py:184:0-189:28) value in the [yolo](cci:1://file:///Users/erik/Projects/ESchouten/ai-detector/detector/src/aidetector/detection/detector.py:166:4-217:41) section of your [config.json](cci:7://file:///Users/erik/Projects/ESchouten/ai-detector/detector/config.json:0:0-0:0):
+| Option (in `yolo`) | Effect |
+| :-- | :-- |
+| `confidence` | Sensitivity. ~`0.86` more alerts (more false ones), `0.87` balanced, `0.88+` fewer false alerts but may miss a quick mount |
+| `frames_min` | Frames that must match before an alert. Higher = fewer false alarms |
+| `cooldown` | Quiet time per class after an alert (seconds). Calving uses 900 |
+| `timeout` / `time_max` | When an event ends / maximum event length |
 
-| Value | Effect |
-| :---- | :----- |
-| `0.86` or lower | More sensitive — catches more, but may send false alerts |
-| **`0.87`** | **Balanced — recommended starting point** |
-| `0.88` or higher | Stricter — fewer false alerts, but may miss quick mounts |
-
-Restart the application after saving changes.
-
-### Multiple Cameras
-
-Add a second camera by extending the `source` list:
-
-```json
-"source": [
-  "rtsp://admin:password@192.168.1.50:554/h264Preview_01_sub",
-  "rtsp://admin:password@192.168.1.51:554/h264Preview_01_sub"
-]
-```
+More: [docs/config-reference.md](docs/config-reference.md).
 
 ---
 
 ## ❓ Troubleshooting
 
-**The window opens and closes immediately**
-There is likely a syntax error in your [config.json](cci:7://file:///Users/erik/Projects/ESchouten/ai-detector/detector/config.json:0:0-0:0). Check that:
-- Every `"` and `,` is in the right place
-- The model URL is plain text, not a formatted hyperlink
+| Problem | Try this |
+| :-- | :-- |
+| Setup does not open | Go to `http://localhost/` (on another device: `http://aidetector.local/`) |
+| Camera not found | Same network? RTSP enabled? Test the address in VLC (*Media → Open Network Stream*), then use *Enter a stream URL instead* |
+| No Telegram message | Check bot token and chat ID, and press **Start** in the bot chat. Use *Send test alert* in Settings → Alerts |
+| Many false alarms | Raise `confidence` / `frames_min`, use the AI check (Gemini), or draw an area (`areas`) to ignore feed alleys |
+| App closes at once (own `config.json`) | JSON syntax error: missing `"` or `,`, or a decimal comma instead of a point |
+| Computer stops at night | Use a cable, disable sleep (see [Mac guide](docs/mac-mini-24-7.md)), add a [heartbeat](docs/health-heartbeat.md) |
 
-**"Connection Failed" errors**
-- Make sure your computer and camera are on the same network
-- Test your RTSP URL in **VLC** → *Media → Open Network Stream*
-- Make sure RTSP/ONVIF is enabled in your camera's settings app
-
-**Not getting Telegram messages**
-- Double-check your bot token and chat ID
-- Make sure you started the bot by sending it `/start` in Telegram
+Still stuck? **Settings → Logs → Download diagnostics**, check it for camera addresses, and send it to us in the [Telegram group](https://t.me/+SphG4deaWVNkYTQ8).
 
 ---
 
-## 🤝 Community & Support
+## 🤝 Community
 
-Want to help make the AI detection model even more accurate? You can easily extract camera footage or frames and share them with us using the Image Extractor.
+Help improve the model by sharing images with the [Image Extractor](https://github.com/JacobsFarm/image_extractor) or the **Export** button in Recordings. Developers, researchers and installers (dealers) are welcome: see [Collaborate](https://jacobsfarm.github.io/website/collaborate/).
 
-👉 **[Download de Image Extractor op GitHub](https://github.com/JacobsFarm/image_extractor)**
+## 📄 License and disclaimer
 
-- 💬 **Facebook:** [CowCatcher AI Group](https://www.facebook.com/groups/1765616710830233)
-- 📱 **Telegram:** [CowCatcher AI Chat](https://t.me/+SphG4deaWVNkYTQ8)
-- 📧 **Email:** [cowcatcherai@gmail.com](mailto:cowcatcherai@gmail.com)
+Models: **AGPL-3.0** (built on [Ultralytics YOLO](https://github.com/ultralytics/ultralytics)). Please link back to this repository. Not for commercial use or redistribution without permission; installing for other farmers and charging for *service* (not software) is allowed, see the dealer rules on the website.
 
----
-
-## 📄 License
-
-Licensed under **AGPL-3.0**, built on top of [Ultralytics YOLO](https://github.com/ultralytics/ultralytics).
-
-> This software and trained model are **not authorized for commercial use or redistribution** without explicit permission.
-
-## ⚠️ Disclaimer
-
-This software is provided "as is" without warranty of any kind. It is an assistive tool — **not a substitute for professional veterinary advice**. Always confirm detections and consult a veterinarian for animal health decisions. The authors accept no liability for missed detections, false alarms, or decisions made based on this software.
+This software is provided "as is". It is an assistive tool — **not a substitute for veterinary advice or checking the animal yourself**. The authors accept no liability for missed detections, false alarms or decisions based on this software.

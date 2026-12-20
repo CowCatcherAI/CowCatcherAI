@@ -1,0 +1,19 @@
+# Copy this file to dataset.yaml and adjust the path.
+# Layout on disk:
+#   my_dataset/images/train/*.jpg   my_dataset/labels/train/*.txt
+#   my_dataset/images/val/*.jpg     my_dataset/labels/val/*.txt
+path: C:/datasets/my_dataset
+train: images/train
+val: images/val
+
+# Heat detection (CowCatcher) has one class:
+names:
+  0: mounting
+
+# Calving detection (CalvingCatcher) uses these classes instead:
+# names:
+#   0: waterbag
+#   1: legs
+#   2: head
+#   3: body
+#   4: calf

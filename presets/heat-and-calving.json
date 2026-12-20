@@ -32,11 +32,10 @@
                     "include_plot": true,
                     "include_crop": false,
                     "include_video": true
-                }               
+                }
             }
-        }
-    ]
-}
+        },
+        {
             "detection": {
                 "source": [
                     "rtsp://<camera_1>",
@@ -68,7 +67,7 @@
             },
             "exporters": {
                 "disk": {
-                    "strategy": "ALL",                    
+                    "strategy": "ALL",
                     "directory": "dry_cows"
                 },
                 "telegram": {
@@ -85,7 +84,8 @@
                         "head": 0.85,
                         "body": 0.85,
                         "calf": 0.9
-                }                
+                    }
+                }
             }
         }
     ]
