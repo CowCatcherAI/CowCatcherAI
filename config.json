@@ -197,6 +197,13 @@
             "calf": 0.9
           },
           "crop_padding": 0.1
+        },
+        "webhook": {
+          "url": "http://<SHELLY_IP>/relay/0?turn=on&timer=60",
+          "method": "GET",
+          "data_type": "none",
+          "include_crop": false,
+          "confidence": 0.85
         }
       }
     },
