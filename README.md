@@ -28,7 +28,7 @@ CowCatcher AI watches your barn cameras 24/7 and sends a photo and video to your
 | 3 | Learn the app (recordings, cameras, alerts) | [Using the app](https://jacobsfarm.github.io/website/installation/options/) |
 | 4 | Watch a video guide | [Tutorials](https://jacobsfarm.github.io/website/tutorials/) |
 | 5 | Fine-tune settings (advanced) | [Configuration reference](https://jacobsfarm.github.io/website/installation/configuration/) |
-| 6 | Get help or share ideas | [Telegram](https://t.me/+SphG4deaWVNkYTQ8) · [Facebook](https://www.facebook.com/groups/1765616710830233) · [cowcatcherai@gmail.com](mailto:cowcatcherai@gmail.com) |
+| 6 | Get help or share ideas | [Ask an AI first](#-ask-an-ai-first--it-solves-almost-everything) · [Telegram](https://t.me/+SphG4deaWVNkYTQ8) · [Facebook](https://www.facebook.com/groups/1765616710830233) · [cowcatcherai@gmail.com](mailto:cowcatcherai@gmail.com) |
 
 **More about the project:** [CowCatcher (heat)](https://jacobsfarm.github.io/website/projects/cowcatcher/) · [CalvingCatcher (calving)](https://jacobsfarm.github.io/website/projects/calvingcatcher/) · [AI Detector app](https://jacobsfarm.github.io/website/projects/ai-detector/) · [About us](https://jacobsfarm.github.io/website/about-us/) · [Research](https://jacobsfarm.github.io/website/research/) · [Collaborate / become a dealer](https://jacobsfarm.github.io/website/collaborate/)
 
@@ -107,6 +107,25 @@ More: [docs/config-reference.md](docs/config-reference.md).
 
 ---
 
+## 🤖 Ask an AI first — it solves almost everything
+
+Chatting with an AI assistant (Claude, ChatGPT, Gemini, …) gets you very far: in almost all cases the solution to your problem is found this way, in your own language, at any hour.
+
+1. Open your AI chat.
+2. Give it this repository: paste the link <https://github.com/CowCatcherAI/CowCatcherAI> or upload [AGENTS.md](AGENTS.md). That file tells the AI what CowCatcher AI is and how to help you.
+3. Describe your problem or question (what you see, which computer and camera, any error message). Never paste passwords, bot tokens or API keys.
+
+Still no answer? **Send us an email** — this is our second line of help:
+
+- 📧 **[cowcatcherai@gmail.com](mailto:cowcatcherai@gmail.com)** — describe your problem, your computer and camera, and attach the diagnostics file (Settings → Logs → Download diagnostics).
+
+You can also ask fellow farmers in the community:
+
+- 📱 [Telegram: CowCatcher AI Chat](https://t.me/+SphG4deaWVNkYTQ8)
+- 💬 [Facebook: CowCatcher AI Group](https://www.facebook.com/groups/1765616710830233)
+
+---
+
 ## ❓ Troubleshooting
 
 | Problem | Try this |
@@ -118,7 +137,7 @@ More: [docs/config-reference.md](docs/config-reference.md).
 | App closes at once (own `config.json`) | JSON syntax error: missing `"` or `,`, or a decimal comma instead of a point |
 | Computer stops at night | Use a cable, disable sleep (see [Mac guide](docs/mac-mini-24-7.md)), add a [heartbeat](docs/health-heartbeat.md) |
 
-Still stuck? **Settings → Logs → Download diagnostics**, check it for camera addresses, and send it to us in the [Telegram group](https://t.me/+SphG4deaWVNkYTQ8).
+Still stuck? **Settings → Logs → Download diagnostics**, check it for camera addresses, and email it to [cowcatcherai@gmail.com](mailto:cowcatcherai@gmail.com) (or ask in the [Telegram group](https://t.me/+SphG4deaWVNkYTQ8)).
 
 ---
 
