@@ -79,7 +79,7 @@ Presets: **Cow Catcher** (heat), **Calving Catcher** (also *Low Power* mode for 
 | New computer | In setup choose *Use existing setup* and select the old data folder. Or restore a backup. |
 | Update | Windows/Mac: *Check for Updates* in the app menu. Ubuntu: `apt upgrade`. Docker: `docker compose pull && docker compose up -d`. Preset detectors get new models by themselves. |
 | Computer stops / power cut | Start at login, wired network, Mac: see `docs/mac-mini-24-7.md`; add a **heartbeat** (`docs/health-heartbeat.md`). |
-| Home Assistant | Use the `webhook` exporter (`presets/heat-home-assistant.json`). |
+| Home Assistant | Use the `webhook` exporter (see the first detector in `config.json`; `token` is `Bearer <long-lived token>`). |
 | Own model | See `training/README.md`. |
 | Something broke | *Settings → Logs → Download diagnostics* (check for camera addresses before sharing); ask in Telegram group. |
 | Dealer / installer | Allowed: install, adapt (stay open source), charge for hardware, mounting, maintenance. Not allowed: sell software/models, pass off as own. See <https://jacobsfarm.github.io/website/collaborate/>. |
@@ -87,7 +87,7 @@ Presets: **Cow Catcher** (heat), **Calving Catcher** (also *Low Power* mode for 
 
 ## Settings knowledge (for `config.json` questions)
 
-Full list: `docs/config-reference.md`. A complete template: `config.json`. Examples: `presets/`.
+Full list: `docs/config-reference.md`. One long template with every option and examples for heat, calving, tail up, general: `config.json`.
 
 - Structure: `{ detectors: [ { detection, yolo, vlm?, exporters } ], onnx?, health? }`.
 - `detection.source`: RTSP URL(s). Prefer the **Sub** stream: sharp enough, far less CPU.
@@ -137,15 +137,14 @@ Full list: `docs/config-reference.md`. A complete template: `config.json`. Examp
 | :-- | :-- |
 | `README.md` | Entry point for farmers: where to go, short setup, repo map |
 | `AGENTS.md` | This file |
-| `config.json` | Complete template with every option (valid JSON, placeholders in `<…>`) |
-| `presets/` | Example configs, described in `presets/README.md` |
+| `config.json` | Complete template with every option (valid JSON, placeholders in `<…>`; four example detectors: heat, calving, tail up, general) |
 | `docs/` | `config-reference.md`, `docker.md`, `health-heartbeat.md`, `mac-mini-24-7.md` |
 | `training/` | `train.py` (Ultralytics YOLO, args: `--data --epochs --batch --device --fraction`), `dataset.example.yaml` |
 
 ## Conventions
 
 - Language: English for files (the website is translated; this repo is not). Keep farmer-facing text simple.
-- `config.json` and every file in `presets/` must stay **valid JSON** (no comments, no trailing commas). Check with `node -e "JSON.parse(require('fs').readFileSync('FILE','utf8'))"`.
+- `config.json` must stay **valid JSON** (no comments, no trailing commas). Check with `node -e "JSON.parse(require('fs').readFileSync('FILE','utf8'))"`.
 - Never commit real secrets: camera passwords, Telegram tokens, API keys. Use `<PLACEHOLDER>` values.
 - When an option is added or changed in AI Detector, update `config.json`, `docs/config-reference.md` and (if relevant) the options list in this file. `docs/config-reference.md` is generated from the website's `src/lib/content/config-reference.js` (repo `JacobsFarm/website`); prefer regenerating over hand edits.
 - The README must keep the "Where do I start?" table pointing to the website. Do not duplicate website content at length; link to it.

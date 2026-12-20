@@ -2,10 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/ESchouten/ai-detector/winml-ep/config/config.schema.json",
 
   "health": {
-    "url": "https://hc-ping.com/<your-healthchecks-id>",
+    "url": "https://hc-ping.com/<YOUR_HEALTHCHECKS_ID>",
     "method": "GET",
     "interval": 60,
-    "timeout": 5
+    "timeout": 5,
+    "headers": null,
+    "body": null
   },
 
   "onnx": {
@@ -18,21 +20,21 @@
     {
       "detection": {
         "source": [
-          "rtsp://admin:<CAMERA_PASSWORD>@<CAMERA_IP>:554/h264Preview_01_sub"
+          "rtsp://admin:<CAMERA_PASSWORD>@<CAMERA_IP_1>:554/h264Preview_01_sub",
+          "rtsp://admin:<CAMERA_PASSWORD>@<CAMERA_IP_2>:554/h264Preview_01_sub"
         ],
-        "interval": 0,
+        "interval": 0.4,
         "frame_retention": 15,
         "frames_width": 1280,
         "areas": {
-          "rtsp://admin:<CAMERA_PASSWORD>@<CAMERA_IP>:554/h264Preview_01_sub": [
-            [0.05, 0.1],
-            [0.95, 0.1],
+          "rtsp://admin:<CAMERA_PASSWORD>@<CAMERA_IP_1>:554/h264Preview_01_sub": [
+            [0.05, 0.10],
+            [0.95, 0.10],
             [0.95, 0.95],
             [0.05, 0.95]
           ]
         }
       },
-
       "yolo": {
         "model": "https://github.com/CowCatcherAI/CowCatcherAI/releases/download/model-V16/cowcatcherV17.pt",
         "confidence": { "mounting": 0.87 },
@@ -45,7 +47,6 @@
         "task": "detect",
         "tracking": false
       },
-
       "vlm": {
         "prompt": "Is one cow mounting another cow in this video?",
         "key": null,
@@ -57,7 +58,6 @@
         "timeout": 30,
         "attempts": 3
       },
-
       "exporters": {
         "disk": {
           "directory": "mounts",
@@ -66,24 +66,40 @@
           "confidence": null,
           "crop_padding": 0.1
         },
-
-        "telegram": {
-          "token": "<TELEGRAM_BOT_TOKEN>",
-          "chat": "<TELEGRAM_CHAT_ID>",
-          "quiet": { "start": "22:00", "end": "06:00" },
-          "alert_every": 1,
-          "include_video": true,
-          "include_plot": false,
-          "include_crop": false,
-          "include_image": false,
-          "video_width": 1280,
-          "video_crf": 28,
-          "timeout": 30,
-          "export_rejected": false,
-          "confidence": 0.87,
-          "crop_padding": 0.1
-        },
-
+        "telegram": [
+          {
+            "token": "<TELEGRAM_BOT_TOKEN>",
+            "chat": "<TELEGRAM_CHAT_ID_FARMER>",
+            "quiet": { "start": "22:00", "end": "06:00" },
+            "alert_every": 1,
+            "include_video": true,
+            "include_plot": false,
+            "include_crop": false,
+            "include_image": false,
+            "video_width": 1280,
+            "video_crf": 28,
+            "timeout": 30,
+            "export_rejected": false,
+            "confidence": 0.87,
+            "crop_padding": 0.1
+          },
+          {
+            "token": "<TELEGRAM_BOT_TOKEN>",
+            "chat": "<TELEGRAM_CHAT_ID_NIGHT_SHIFT>",
+            "quiet": null,
+            "alert_every": 1,
+            "include_video": true,
+            "include_plot": true,
+            "include_crop": false,
+            "include_image": false,
+            "video_width": 640,
+            "video_crf": 32,
+            "timeout": 30,
+            "export_rejected": false,
+            "confidence": 0.9,
+            "crop_padding": 0.1
+          }
+        ],
         "webhook": {
           "url": "http://<HOME_ASSISTANT_IP>:8123/api/webhook/<WEBHOOK_ID>",
           "method": "POST",
@@ -102,6 +118,141 @@
           "export_rejected": false,
           "confidence": 0.9,
           "crop_padding": 0.1
+        }
+      }
+    },
+
+    {
+      "detection": {
+        "source": [
+          "rtsp://admin:<CAMERA_PASSWORD>@<CAMERA_IP_3>:554/h264Preview_01_sub"
+        ],
+        "interval": 1,
+        "frame_retention": 30,
+        "frames_width": 1280
+      },
+      "yolo": {
+        "model": "https://github.com/CowCatcherAI/CalvingCatcherAI/releases/download/CalvingcatcherV1/calvingcatcherV5.pt",
+        "confidence": {
+          "waterbag": 0.65,
+          "legs": 0.65,
+          "head": 0.65,
+          "body": 0.65,
+          "calf": 0.85
+        },
+        "frames_min": 10,
+        "cooldown": {
+          "waterbag": 900,
+          "legs": 900,
+          "head": 900,
+          "body": 900,
+          "calf": 86400
+        },
+        "timeout": 30,
+        "time_max": 60,
+        "include_trailing_time": 1,
+        "imgsz": 640,
+        "task": "detect",
+        "tracking": false
+      },
+      "vlm": {
+        "prompt": "Is a cow calving in this video? Look for a water bag, calf legs or a calf head.",
+        "key": "",
+        "model": "ollama/llava",
+        "strategy": "IMAGE",
+        "url": "http://localhost:11434",
+        "headers": { "X-Example-Header": "value" },
+        "crop_padding": 0.1,
+        "timeout": 60,
+        "attempts": 3
+      },
+      "exporters": {
+        "disk": [
+          {
+            "directory": "calvings",
+            "strategy": "ALL",
+            "export_rejected": true,
+            "confidence": 0.8,
+            "crop_padding": 0.1
+          }
+        ],
+        "telegram": {
+          "token": "<TELEGRAM_BOT_TOKEN>",
+          "chat": "<TELEGRAM_CHAT_ID_CALVING>",
+          "quiet": null,
+          "alert_every": 1,
+          "include_video": false,
+          "include_plot": true,
+          "include_crop": false,
+          "include_image": false,
+          "video_width": 1280,
+          "video_crf": 28,
+          "timeout": 30,
+          "export_rejected": false,
+          "confidence": {
+            "waterbag": 0.85,
+            "legs": 0.85,
+            "head": 0.85,
+            "body": 0.85,
+            "calf": 0.9
+          },
+          "crop_padding": 0.1
+        }
+      }
+    },
+
+    {
+      "detection": {
+        "source": [
+          "rtsp://admin:<CAMERA_PASSWORD>@<CAMERA_IP_3>:554/h264Preview_01_main"
+        ],
+        "interval": 10,
+        "frame_retention": 30,
+        "frames_width": 2560
+      },
+      "yolo": {
+        "model": "<TAILUP_MODEL_URL_OR_FILE>.pt",
+        "confidence": { "tail_up": 0.7 },
+        "frames_min": 24,
+        "cooldown": { "tail_up": 600 },
+        "timeout": 30,
+        "time_max": 60,
+        "imgsz": 640,
+        "task": "detect"
+      },
+      "exporters": {
+        "disk": { "directory": "tail_up" },
+        "telegram": {
+          "token": "<TELEGRAM_BOT_TOKEN>",
+          "chat": "<TELEGRAM_CHAT_ID_CALVING>"
+        }
+      }
+    },
+
+    {
+      "detection": {
+        "source": [
+          "rtsp://<USER>:<PASSWORD>@<CAMERA_IP_YARD>:554/Streaming/Channels/101",
+          "0",
+          "C:/videos/test-recording.mp4",
+          "http://<IP>/stream.mjpg"
+        ]
+      },
+      "yolo": {
+        "model": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26m.pt",
+        "confidence": { "person": 0.8, "car": 0.8 },
+        "frames_min": 6,
+        "cooldown": { "person": 60, "car": 10 },
+        "timeout": 6,
+        "time_max": 10
+      },
+      "exporters": {
+        "disk": { "directory": "activations", "strategy": "BEST" },
+        "telegram": {
+          "token": "<TELEGRAM_BOT_TOKEN>",
+          "chat": "<TELEGRAM_CHAT_ID_SECURITY>",
+          "alert_every": 1,
+          "confidence": 0.88
         }
       }
     }

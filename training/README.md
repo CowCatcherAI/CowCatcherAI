@@ -2,6 +2,8 @@
 
 Optional. You only need this to improve or adapt the vision model. Running CowCatcher does **not** need it.
 
+> 🤗 **All information about the models** (weights, benchmarks, train script) is on Hugging Face: **<https://huggingface.co/CowcatcherAI>**
+
 ## Steps
 
 1. Collect images (the **Export** button on AI Detector's Recordings page downloads your detections as a ZIP).

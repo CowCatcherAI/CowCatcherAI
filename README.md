@@ -73,9 +73,7 @@ Done — alerts arrive on your phone with photo and video. Confirm or reject eac
 CowCatcherAI/
 ├── README.md              ← you are here
 ├── AGENTS.md              ← briefing for AI assistants / chatbots (also useful as a project summary)
-├── config.json            ← complete template with EVERY option of the detector
-├── presets/               ← ready-made example configs (heat, calving, Home Assistant, …)
-│   └── README.md          ← what each example does
+├── config.json            ← one long template with EVERY option (heat, calving, tail up, general; Telegram, webhook, AI check)
 ├── docs/
 │   ├── config-reference.md   ← every config.json option explained
 │   ├── docker.md             ← Linux, Docker and Jetson install
@@ -90,8 +88,7 @@ CowCatcherAI/
 
 | I need… | File |
 | :-- | :-- |
-| A config with every possible setting | [config.json](config.json) → explained in [docs/config-reference.md](docs/config-reference.md) |
-| An example for my situation | [presets/](presets/README.md) |
+| One config with every possible setting and example | [config.json](config.json) → explained in [docs/config-reference.md](docs/config-reference.md) |
 | Docker / Linux / Jetson | [docs/docker.md](docs/docker.md) |
 | To be warned when the system goes down | [docs/health-heartbeat.md](docs/health-heartbeat.md) |
 | To train or improve a model | [training/](training/README.md) |
