@@ -150,5 +150,5 @@ Full list: `docs/config-reference.md`. A complete template: `config.json`. Examp
 - When an option is added or changed in AI Detector, update `config.json`, `docs/config-reference.md` and (if relevant) the options list in this file. `docs/config-reference.md` is generated from the website's `src/lib/content/config-reference.js` (repo `JacobsFarm/website`); prefer regenerating over hand edits.
 - The README must keep the "Where do I start?" table pointing to the website. Do not duplicate website content at length; link to it.
 - Keep `imgsz` at 640 unless a model was trained differently.
-- Related repos: app <https://github.com/ESchouten/ai-detector> · models <https://github.com/CowCatcherAI/CowCatcherAI> · calving models <https://github.com/CowCatcherAI/CalvingCatcherAI> · website <https://github.com/JacobsFarm/website> · image extractor <https://github.com/JacobsFarm/image_extractor>.
+- Related repos: app <https://github.com/ESchouten/ai-detector> · models <https://github.com/CowCatcherAI/CowCatcherAI> · calving models <https://github.com/CowCatcherAI/CalvingCatcherAI> · website <https://github.com/JacobsFarm/website>.
 - Licence: AGPL-3.0 (models), GPL-3.0 (software on the website). Keep attribution to Ultralytics and AI Detector.

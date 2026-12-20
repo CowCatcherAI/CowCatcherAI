@@ -16,6 +16,26 @@ CowCatcher AI watches your barn cameras 24/7 and sends a photo and video to your
 
 ---
 
+## 🧭 What is this, and what software do I use?
+
+CowCatcher AI is made of two parts that work together:
+
+| Part | What it is | Where you get it |
+| :-- | :-- | :-- |
+| **The AI models** (CowCatcher, CalvingCatcher) | The trained "brain" that recognises mounting (heat) or calving | Built into the app and kept up to date automatically; developed in this project |
+| **The software: AI Detector** | The program you install on your own computer. It connects to your cameras, runs the models, saves the detections and alerts your phone | **[Download it under Releases](https://github.com/ESchouten/ai-detector/releases)** |
+
+**You only have to install one program: AI Detector.** This is how it works:
+
+1. 📥 **Download** AI Detector from the [Releases page](https://github.com/ESchouten/ai-detector/releases) (Windows, macOS or Linux/Docker) and install it.
+2. 📷 **Cameras connect automatically.** Setup opens in your browser and finds the IP cameras on your network by itself. You only check the pictures and name each camera.
+3. 🎯 **Choose what to detect.** Pick the preset **Cow Catcher** for **heat** (mounting) or **Calving Catcher** for **calving**. You can use both on the same camera.
+4. 📱 **Get alerts.** Detections arrive on your phone through Telegram with a photo and video. You decide what to do.
+
+Everything runs locally on your own computer. No cloud, no subscription.
+
+---
+
 ## 👉 Where do I start?
 
 **All the information is on the website: [jacobsfarm.github.io/website](https://jacobsfarm.github.io/website/).** It is available in 10 languages. Follow the steps in order:
@@ -25,6 +45,7 @@ CowCatcher AI watches your barn cameras 24/7 and sends a photo and video to your
 | 0 | Try it first, without installing | [Hugging Face demo](https://huggingface.co/spaces/CowcatcherAI/CowCatcherAI) |
 | 1 | Choose a computer and cameras | [Hardware guide](https://jacobsfarm.github.io/website/installation/hardware/) |
 | 2 | Download and install the app | [Windows](https://jacobsfarm.github.io/website/installation/download/Windows/) · [macOS](https://jacobsfarm.github.io/website/installation/download/macOS/) · [Linux / Docker / Jetson](https://jacobsfarm.github.io/website/installation/download/docker/) |
+| 2b | Find my camera's RTSP address | [Camera RTSP reference](#-camera-rtsp-url-reference) |
 | 3 | Learn the app (recordings, cameras, alerts) | [Using the app](https://jacobsfarm.github.io/website/installation/options/) |
 | 4 | Watch a video guide | [Tutorials](https://jacobsfarm.github.io/website/tutorials/) |
 | 5 | Fine-tune settings (advanced) | [Configuration reference](https://jacobsfarm.github.io/website/installation/configuration/) |
@@ -74,6 +95,35 @@ CowCatcherAI/
 | Docker / Linux / Jetson | [docs/docker.md](docs/docker.md) |
 | To be warned when the system goes down | [docs/health-heartbeat.md](docs/health-heartbeat.md) |
 | To train or improve a model | [training/](training/README.md) |
+
+---
+
+## 📷 Camera RTSP URL reference
+
+Replace `[IP]` with your camera's IP address and `[PASS]` with its password. Default username is `admin`, port `554`. Prefer the **Sub** stream where available: sharp enough for the AI and far less load on the computer. AI Detector finds most cameras by itself; use these addresses only when you must enter a stream URL (*Enter a stream URL instead*).
+
+| Brand | Stream | RTSP URL |
+| :---- | :----- | :------- |
+| **Reolink** | Main | `rtsp://admin:[PASS]@[IP]:554/h264Preview_01_main` |
+|  | Sub | `rtsp://admin:[PASS]@[IP]:554/h264Preview_01_sub` |
+| **Dahua / Amcrest** | Main | `rtsp://admin:[PASS]@[IP]:554/cam/realmonitor?channel=1&subtype=0` |
+|  | Sub | `rtsp://admin:[PASS]@[IP]:554/cam/realmonitor?channel=1&subtype=1` |
+| **Hikvision / Annke** | Main | `rtsp://admin:[PASS]@[IP]:554/Streaming/Channels/1` |
+|  | Sub | `rtsp://admin:[PASS]@[IP]:554/Streaming/Channels/101` |
+| **Axis** | H.264 | `rtsp://admin:[PASS]@[IP]:554/axis-media/media.amp?videocodec=h264` |
+| **TP-Link Tapo** | Main | `rtsp://admin:[PASS]@[IP]:554/stream1` |
+|  | Sub | `rtsp://admin:[PASS]@[IP]:554/stream2` |
+| **Foscam** | Main | `rtsp://admin:[PASS]@[IP]:554/videoMain` |
+|  | Sub | `rtsp://admin:[PASS]@[IP]:554/videoSub` |
+| **Uniview** | Main | `rtsp://admin:[PASS]@[IP]:554/unicast/c1/s0/live` |
+|  | Sub | `rtsp://admin:[PASS]@[IP]:554/unicast/c1/s2/live` |
+| **D-Link** | Main | `rtsp://admin:[PASS]@[IP]:554/live1.sdp` |
+| **Wyze** | Main | `rtsp://admin:[PASS]@[IP]:554/live` |
+| **Ctronic** | Main | `rtsp://admin:[PASS]@[IP]:554/11` |
+| **Ubiquiti UniFi** | Main | `rtsps://[IP]:[RTSPS_PORT]/[RTSP_ALIAS]?enableSrtp` |
+
+> **Not listed?** Search "[your camera brand] RTSP URL", or test your stream in **VLC** → *Media → Open Network Stream*.
+> **NVR users:** IP and password are usually the same for all cameras; only the path changes (e.g. `h264Preview_01_main`, `h264Preview_02_main`).
 
 ---
 
@@ -143,7 +193,7 @@ Still stuck? **Settings → Logs → Download diagnostics**, check it for camera
 
 ## 🤝 Community
 
-Help improve the model by sharing images with the [Image Extractor](https://github.com/JacobsFarm/image_extractor) or the **Export** button in Recordings. Developers, researchers and installers (dealers) are welcome: see [Collaborate](https://jacobsfarm.github.io/website/collaborate/).
+Help improve the model by sharing your detections: go to **Recordings** in AI Detector, use **Export** to download the detections as a ZIP (choose *Only the original photos* for a small file) and send it to us via [Telegram](https://t.me/+SphG4deaWVNkYTQ8) or by email to [cowcatcherai@gmail.com](mailto:cowcatcherai@gmail.com). Developers, researchers and installers (dealers) are welcome too: see [Collaborate](https://jacobsfarm.github.io/website/collaborate/).
 
 ## 📄 License and disclaimer
 

@@ -4,7 +4,7 @@ Optional. You only need this to improve or adapt the vision model. Running CowCa
 
 ## Steps
 
-1. Collect images (the [Image Extractor](https://github.com/JacobsFarm/image_extractor) or the **Export** button in AI Detector's Recordings page can help).
+1. Collect images (the **Export** button on AI Detector's Recordings page downloads your detections as a ZIP).
 2. Label them in YOLO format (class + box per `.txt` file) with any annotation tool.
 3. Copy `dataset.example.yaml` to `dataset.yaml` and set `path`.
 4. Install and train:
