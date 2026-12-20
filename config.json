@@ -198,13 +198,23 @@
           },
           "crop_padding": 0.1
         },
-        "webhook": {
-          "url": "http://<SHELLY_IP>/relay/0?turn=on&timer=60",
-          "method": "GET",
-          "data_type": "none",
-          "include_crop": false,
-          "confidence": 0.85
-        }
+        "webhook": [
+          {
+            "url": "http://<SHELLY_IP>/relay/0?turn=on&timer=60",
+            "method": "GET",
+            "data_type": "none",
+            "include_crop": false,
+            "confidence": 0.85
+          },
+          {
+            "url": "https://<SHELLY_CLOUD_SERVER>.shelly.cloud/v2/devices/api/set/switch?auth_key=<SHELLY_AUTH_KEY>",
+            "method": "POST",
+            "data_type": "none",
+            "headers": { "Content-Type": "application/json" },
+            "body": "{\"id\":\"<SHELLY_DEVICE_ID>\",\"channel\":0,\"on\":true,\"toggle_after\":60}",
+            "timeout": 10
+          }
+        ]
       }
     },
 
